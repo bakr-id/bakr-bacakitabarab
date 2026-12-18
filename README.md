@@ -1,21 +1,24 @@
+
 # Ba'kr - PWA (siap deploy ke GitHub Pages)
 
 Semua yang bisa ditanam sudah ada di dalam **index.html**: manifest, ikon (192, 512, maskable, apple-touch-icon, favicon),
 pop-up instal, dan pendaftaran service worker. Tidak ada folder ZIP.
 
-## Isi paket
+## Isi paket (6 file, unggah semuanya)
 | File | Fungsi |
 |------|--------|
-| `index.html` | Aplikasi lengkap + manifest + ikon + pop-up instal (wajib) |
-| `sw.js` | Service worker kecil (2,5 KB) agar bisa dipakai **offline**. Browser mewajibkan file ini terpisah, tidak bisa ditanam di HTML |
+| `index.html` | Aplikasi lengkap + pop-up instal |
+| `manifest.json` | Data aplikasi. **Wajib berupa file** agar Android memasang aplikasi sungguhan (tanpa logo Chrome/Firefox di ikon) |
+| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Ikon aplikasi |
+| `sw.js` | Service worker agar bisa offline dan update otomatis |
 | `README.md` | Panduan ini (tidak perlu diunggah) |
 
-> Jika `sw.js` tidak diunggah, aplikasi tetap jalan dan tetap bisa diinstal, tetapi tidak bisa dibuka saat offline.
+Semua file diletakkan di folder yang sama (root repositori).
 
 ## Deploy ke GitHub (drag & drop)
 1. Buka https://github.com/new, beri nama repositori (mis. `bakr`), pilih **Public**, klik **Create repository**.
 2. Di halaman repositori klik **uploading an existing file**.
-3. Seret **index.html** dan **sw.js** ke kotak unggah (file 25 MB, tunggu sampai selesai), lalu klik **Commit changes**.
+3. Seret **index.html, sw.js, manifest.json** dan **tiga file icon-*.png** ke kotak unggah (file 25 MB, tunggu sampai selesai), lalu klik **Commit changes**.
 4. Buka **Settings → Pages**. Pada *Source* pilih **Deploy from a branch**, *Branch* `main`, folder `/ (root)`, klik **Save**.
 5. Tunggu 1-2 menit. Alamat aplikasi: `https://NAMA-GITHUB.github.io/NAMA-REPO/`
 
@@ -40,3 +43,5 @@ jadi masih muat. Jangan menambah audio/gambar sampai melewati 25 MB. Jika perlu,
 - Aplikasi harus dibuka lewat **https** (GitHub Pages sudah https). Dibuka langsung dari file (`file://`) tidak bisa diinstal.
 - `netlify.toml` dan `_redirects` tidak dibuat karena hanya berlaku di Netlify. GitHub Pages tidak memakainya.
 - Data aplikasi tetap di localStorage perangkat masing-masing.
+- **Logo Chrome/Firefox masih ada di ikon?** Itu sisa pemasangan lama (pintasan). Hapus ikon lama dari layar utama, hapus data situs
+  (Chrome: ketuk ikon gembok → Setelan situs → Hapus data), buka alamat aplikasi lagi, tunggu pop-up, lalu instal ulang.
