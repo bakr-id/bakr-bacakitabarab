@@ -1,6 +1,6 @@
 /* Service worker Ba'kr - ubah VERSION setiap kali Anda mengganti index.html
    agar semua pengguna otomatis mendapat versi terbaru. */
-const VERSION = '2026.12.18-1';
+const VERSION = '2026.12.18-2';
 const CACHE = 'bakr-' + VERSION;
 const SCOPE = self.registration.scope;               // mis. https://user.github.io/repo/
 const PAGE = new URL('index.html', SCOPE).href;
@@ -10,7 +10,10 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();                                // versi baru langsung aktif
   event.waitUntil(
     caches.open(CACHE).then((c) =>
-      fetch(PAGE, { cache: 'reload' }).then((r) => { if (r.ok) return c.put(PAGE, r); }).catch(() => {})
+      Promise.all([PAGE, 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'].map((u) => {
+        const href = new URL(u, SCOPE).href;
+        return fetch(href, { cache: 'reload' }).then((r) => { if (r.ok) return c.put(href, r); }).catch(() => {});
+      }))
     )
   );
 });
